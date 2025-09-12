@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../AQF_MQTT_LCD"
+		}
+	],
+	"settings": {}
+}

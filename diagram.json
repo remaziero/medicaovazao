@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "author": "Renato Maziero",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "pulse1",
+      "top": 111.8,
+      "left": -220.8,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "pulse2",
+      "top": 44.6,
+      "left": -220.8,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 44.4, "left": 215, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 159.6,
+      "left": 224.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -108.8,
+      "left": 159.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 80.75,
+      "left": 163.2,
+      "attrs": { "value": "150" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 195.95,
+      "left": 163.2,
+      "attrs": { "value": "150" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 77, "left": 307.2, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": 163.4, "left": 307.2, "attrs": {} },
+    { "type": "wokwi-gate-not", "id": "not1", "top": 96, "left": 172.8, "attrs": {} },
+    { "type": "wokwi-gate-not", "id": "not2", "top": 144, "left": 172.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 263.15,
+      "left": 163.2,
+      "attrs": { "value": "150" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 217.2,
+      "left": 224.6,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "pulse3",
+      "top": -41.8,
+      "left": -124.8,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-logo", "id": "logo1", "top": 192, "left": -163.2, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 220.8,
+      "left": -182.4,
+      "attrs": { "text": "Eng. Renato Maziero" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 153.6,
+      "left": -240,
+      "attrs": { "text": "Fluxostato/Frio" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 28.8,
+      "left": -259.2,
+      "attrs": { "text": "Fluxostato/Quente" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": -86.4,
+      "left": -134.4,
+      "attrs": { "text": "       LCD\nWIFI/MQTT" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": 220.8,
+      "left": 336,
+      "attrs": { "text": "BOMBA_FRIA" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text6",
+      "top": 57.6,
+      "left": 316.8,
+      "attrs": { "text": "BOMBA QUENTE" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text7",
+      "top": 297.6,
+      "left": -259.2,
+      "attrs": {
+        "text": "Os dois inversores no esquema, são apenas para permitir a simulação, pois os módulos de relés físicos\n são acionados em LOW, ao passo que os do Wokwi, em HIGH. "
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text8",
+      "top": -278.4,
+      "left": -288,
+      "attrs": {
+        "text": "Para permitir contabilizar a vazão para publicação, acione diversas vezes os fluxostatos frio e quente, \nassim voce publicará a vasão e a frequencia, bem como apresentará a vazão no LCD. \nPara um sistema funcionar bem, voce ao instalar no sistema hidráulico, deve medir a vazão e limitar a maior \naté igualar a de menor fluxo. Assim seu sistema estará pressurizado corretamente, independente da tubulação \ne das alturas manométricas das caixas d'água, fria e quente. Note que está é a etapa de controle para acionar \nas bombas, não apresentada nesta parte do projeto."
+      }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -120.4, "left": 31.9, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text9",
+      "top": 355.2,
+      "left": -259.2,
+      "attrs": {
+        "text": "No Fluxostato YF-B5, a fórmula é:  F(Hz)=6,6×Q(L/min)\nPortanto:\nSe a água está passando a 1 L/min, o sensor gera ~6,6 pulsos por segundo.\nSe a água está a 10 L/min, gera ~66 pulsos por segundo.\nEm 1 minuto, 1 litro: 6,6×60≈396 pulsos\n.......................10 litros  66 pulsos/seg   3.960 pulsos \nVazão (Q)\nA fórmula é: 𝑄=𝐴×𝑣\nConvertendo para litros/min:\nv = 1 m/s  𝑄=3,14×10−4×1=3,14×10−4m3/𝑠≈18,8 L/min\nv = 2 m/s  𝑄≈37,7 L/min\nv = 3 m/s  𝑄≈56,5 L/min\nResumindo: \nPara um tubo de 22 mm:\nVazão recomendada: ~20 a 40 L/min\nVazão máxima “de projeto” (3 m/s): ~55–60 L/min\nPara um tubo de 25 mm:\nVazão recomendada: ~30 a 60 L/min\nVazão máxima “de projeto” (3 m/s): ~90 L/min\nPara igualar a vazão 𝑄25=𝑄22, você precisa reduzir a velocidade no tubo de 25 mm: Instale uma válvula de esfera/borboleta/balanceamento \nno ramo de 25 mm e estrangule até que as leituras dos seus sensores YF-B5 (Q = F/6,6) fiquem iguais.\nVocê precisa reduzir a velocidade no tubo de 25 mm:\n𝑣25=𝑣22⋅𝐴22/𝐴25=𝑣22⋅(22/25)2≈0,774\nNa prática isso se consegue aumentando a perda de carga (resistência) do ramo de 25 mm até que a sua vazão caia e iguale a do ramo de 22 mm."
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:21", "lcd1:SDA", "green", [ "h33.64", "v-134.4" ] ],
+    [ "esp:22", "lcd1:SCL", "green", [ "h24.04", "v-96" ] ],
+    [ "esp:GND.2", "lcd1:GND", "black", [ "v0", "h14.44", "v-96" ] ],
+    [ "esp:14", "pulse1:2.r", "green", [ "h-52.61", "v9.4" ] ],
+    [ "esp:27", "pulse2:2.r", "green", [ "h-52.61", "v-52.8" ] ],
+    [ "esp:GND.2", "pulse1:1.l", "black", [ "v0", "h14.44", "v-105.6", "h-345.6", "v48" ] ],
+    [ "pulse1:1.l", "pulse2:1.l", "black", [ "h-10.4", "v75" ] ],
+    [ "esp:5V", "led2:A", "red", [ "h-23.81", "v19.2", "h259.2" ] ],
+    [ "led2:A", "led1:A", "red", [ "v-0.4", "h14.2", "v-115.2" ] ],
+    [ "r1:2", "led1:C", "green", [ "v0" ] ],
+    [ "r2:2", "led2:C", "green", [ "v0" ] ],
+    [ "esp:4", "r2:1", "green", [ "h24.04", "v57.6" ] ],
+    [ "esp:5", "r1:1", "green", [ "h52.84", "v48" ] ],
+    [ "led1:A", "relay1:VCC", "red", [ "h38.4", "v9.6" ] ],
+    [ "relay1:VCC", "relay2:VCC", "red", [ "h-9.6", "v67.2" ] ],
+    [ "esp:GND.2", "relay1:GND", "black", [ "h43.24", "v9.6", "h144", "v67.6" ] ],
+    [ "relay1:GND", "relay2:GND", "black", [ "h-19.2", "v66.8" ] ],
+    [ "r2:1", "not2:IN", "green", [ "v0" ] ],
+    [ "not2:OUT", "relay2:IN", "green", [ "v0" ] ],
+    [ "r1:1", "not1:IN", "green", [ "v0" ] ],
+    [ "not1:OUT", "relay1:IN", "green", [ "v0" ] ],
+    [ "led3:C", "r3:2", "green", [ "v0" ] ],
+    [ "r3:1", "esp:2", "green", [ "v0", "h-48", "v-86.4" ] ],
+    [ "led2:A", "led3:A", "red", [ "v19.2", "h19.2", "v38.4" ] ],
+    [ "esp:GND.2", "pulse3:1.l", "black", [ "h14.44", "v-105.6", "h-268.8", "v48" ] ],
+    [ "esp:26", "pulse3:2.r", "green", [ "h-43.01", "v-124.8" ] ],
+    [ "esp:5V", "sw1:2", "red", [ "h-23.81", "v-268.8", "h67.2" ] ],
+    [ "sw1:3", "lcd1:VCC", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
