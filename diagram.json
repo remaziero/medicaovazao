@@ -69,7 +69,7 @@
       "type": "wokwi-pushbutton",
       "id": "pulse3",
       "top": -41.8,
-      "left": -124.8,
+      "left": -105.6,
       "attrs": { "color": "green" }
     },
     { "type": "wokwi-logo", "id": "logo1", "top": 192, "left": -163.2, "attrs": {} },
@@ -118,8 +118,8 @@
     {
       "type": "wokwi-text",
       "id": "text7",
-      "top": 297.6,
-      "left": -259.2,
+      "top": 528,
+      "left": -249.6,
       "attrs": {
         "text": "Os dois inversores no esquema, são apenas para permitir a simulação, pois os módulos de relés físicos\n são acionados em LOW, ao passo que os do Wokwi, em HIGH. "
       }
@@ -127,8 +127,8 @@
     {
       "type": "wokwi-text",
       "id": "text8",
-      "top": -278.4,
-      "left": -288,
+      "top": -345.6,
+      "left": -278.4,
       "attrs": {
         "text": "Para permitir contabilizar a vazão para publicação, acione diversas vezes os fluxostatos frio e quente, \nassim voce publicará a vasão e a frequencia, bem como apresentará a vazão no LCD. \nPara um sistema funcionar bem, voce ao instalar no sistema hidráulico, deve medir a vazão e limitar a maior \naté igualar a de menor fluxo. Assim seu sistema estará pressurizado corretamente, independente da tubulação \ne das alturas manométricas das caixas d'água, fria e quente. Note que está é a etapa de controle para acionar \nas bombas, não apresentada nesta parte do projeto."
       }
@@ -137,12 +137,79 @@
     {
       "type": "wokwi-text",
       "id": "text9",
-      "top": 355.2,
-      "left": -259.2,
+      "top": 576,
+      "left": -249.6,
       "attrs": {
         "text": "No Fluxostato YF-B5, a fórmula é:  F(Hz)=6,6×Q(L/min)\nPortanto:\nSe a água está passando a 1 L/min, o sensor gera ~6,6 pulsos por segundo.\nSe a água está a 10 L/min, gera ~66 pulsos por segundo.\nEm 1 minuto, 1 litro: 6,6×60≈396 pulsos\n.......................10 litros  66 pulsos/seg   3.960 pulsos \nVazão (Q)\nA fórmula é: 𝑄=𝐴×𝑣\nConvertendo para litros/min:\nv = 1 m/s  𝑄=3,14×10−4×1=3,14×10−4m3/𝑠≈18,8 L/min\nv = 2 m/s  𝑄≈37,7 L/min\nv = 3 m/s  𝑄≈56,5 L/min\nResumindo: \nPara um tubo de 22 mm:\nVazão recomendada: ~20 a 40 L/min\nVazão máxima “de projeto” (3 m/s): ~55–60 L/min\nPara um tubo de 25 mm:\nVazão recomendada: ~30 a 60 L/min\nVazão máxima “de projeto” (3 m/s): ~90 L/min\nPara igualar a vazão 𝑄25=𝑄22, você precisa reduzir a velocidade no tubo de 25 mm: Instale uma válvula de esfera/borboleta/balanceamento \nno ramo de 25 mm e estrangule até que as leituras dos seus sensores YF-B5 (Q = F/6,6) fiquem iguais.\nVocê precisa reduzir a velocidade no tubo de 25 mm:\n𝑣25=𝑣22⋅𝐴22/𝐴25=𝑣22⋅(22/25)2≈0,774\nNa prática isso se consegue aumentando a perda de carga (resistência) do ramo de 25 mm até que a sua vazão caia e iguale a do ramo de 22 mm."
       }
-    }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potFreqA",
+      "top": -97.3,
+      "left": -336.2,
+      "attrs": { "value": "0.5", "label": "Freq A (GPIO34)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potDutyA",
+      "top": 21.3,
+      "left": -335,
+      "rotate": 180,
+      "attrs": { "value": "0.5", "label": "Duty A (GPIO35)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potFreqB",
+      "top": 113.9,
+      "left": -336.2,
+      "attrs": { "value": "0.5", "label": "Freq B (GPIO36)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potDutyB",
+      "top": 232.5,
+      "left": -335,
+      "rotate": 180,
+      "attrs": { "value": "0.5", "label": "Duty B (GPIO39)" }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "la1",
+      "top": 288.35,
+      "left": 240,
+      "attrs": { "clockSpeed": "8m", "channels": "8" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text10",
+      "top": -67.2,
+      "left": -355.2,
+      "attrs": { "text": "FA" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text11",
+      "top": 153.6,
+      "left": -364.8,
+      "attrs": { "text": "FB" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text12",
+      "top": 57.6,
+      "left": -364.8,
+      "attrs": { "text": "DA" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text13",
+      "top": 259.2,
+      "left": -364.8,
+      "attrs": { "text": "DB" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw2", "top": 330.8, "left": 99.1, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "sw3", "top": 321.2, "left": -16.1, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -150,8 +217,8 @@
     [ "esp:21", "lcd1:SDA", "green", [ "h33.64", "v-134.4" ] ],
     [ "esp:22", "lcd1:SCL", "green", [ "h24.04", "v-96" ] ],
     [ "esp:GND.2", "lcd1:GND", "black", [ "v0", "h14.44", "v-96" ] ],
-    [ "esp:14", "pulse1:2.r", "green", [ "h-52.61", "v9.4" ] ],
-    [ "esp:27", "pulse2:2.r", "green", [ "h-52.61", "v-52.8" ] ],
+    [ "esp:14", "pulse1:2.r", "blue", [ "h-52.61", "v9.4" ] ],
+    [ "esp:27", "pulse2:2.r", "orange", [ "h-52.61", "v-52.8" ] ],
     [ "esp:GND.2", "pulse1:1.l", "black", [ "v0", "h14.44", "v-105.6", "h-345.6", "v48" ] ],
     [ "pulse1:1.l", "pulse2:1.l", "black", [ "h-10.4", "v75" ] ],
     [ "esp:5V", "led2:A", "red", [ "h-23.81", "v19.2", "h259.2" ] ],
@@ -172,9 +239,27 @@
     [ "r3:1", "esp:2", "green", [ "v0", "h-48", "v-86.4" ] ],
     [ "led2:A", "led3:A", "red", [ "v19.2", "h19.2", "v38.4" ] ],
     [ "esp:GND.2", "pulse3:1.l", "black", [ "h14.44", "v-105.6", "h-268.8", "v48" ] ],
-    [ "esp:26", "pulse3:2.r", "green", [ "h-43.01", "v-124.8" ] ],
+    [ "esp:26", "pulse3:2.r", "green", [ "h-33.41", "v-125" ] ],
     [ "esp:5V", "sw1:2", "red", [ "h-23.81", "v-268.8", "h67.2" ] ],
-    [ "sw1:3", "lcd1:VCC", "red", [ "v0" ] ]
+    [ "sw1:3", "lcd1:VCC", "red", [ "v0" ] ],
+    [ "esp:34", "potFreqA:SIG", "green", [ "h-139.01", "v-86.4", "h-162.8" ] ],
+    [ "esp:32", "potFreqB:SIG", "green", [ "h-148.61", "v105.6", "h-153.6" ] ],
+    [ "esp:35", "potDutyA:SIG", "green", [ "h-43.01", "v-57.6", "h-259.2" ] ],
+    [ "esp:33", "potDutyB:SIG", "green", [ "h-139.01", "v124.8", "h-9.6" ] ],
+    [ "esp:5V", "potDutyB:VCC", "red", [ "h0" ] ],
+    [ "potDutyB:VCC", "potDutyA:VCC", "red", [ "v-38.4", "h-85.6", "v-192", "h86.4" ] ],
+    [ "potDutyA:VCC", "potFreqA:VCC", "red", [ "v-19.2", "h20" ] ],
+    [ "potDutyB:VCC", "potFreqB:VCC", "red", [ "v-38.4", "h20" ] ],
+    [ "esp:GND.1", "potFreqB:GND", "black", [ "h-52.61", "v57.6", "h-259.2" ] ],
+    [ "potFreqB:GND", "potDutyB:GND", "black", [ "v28.8", "h19.2" ] ],
+    [ "potFreqB:GND", "potFreqA:GND", "black", [ "v28.8", "h-76.8", "v-220.8", "h76.8" ] ],
+    [ "potFreqA:GND", "potDutyA:GND", "black", [ "v19.2", "h19.2" ] ],
+    [ "la1:D0", "esp:14", "blue", [ "h-268.8", "v-163.2" ] ],
+    [ "la1:D1", "esp:27", "orange", [ "h-278.4", "v-182.4" ] ],
+    [ "esp:23", "sw2:3", "gold", [ "h43.24", "v326.4", "h-19.2" ] ],
+    [ "sw2:2", "esp:27", "gold", [ "v28.8", "h-153.5", "v-268.8" ] ],
+    [ "esp:18", "sw3:3", "cyan", [ "h24.04", "v134.4", "h-105.6", "v115.2" ] ],
+    [ "sw3:2", "esp:14", "cyan", [ "v28.8", "h-28.7", "v-249.6" ] ]
   ],
   "dependencies": {}
 }
